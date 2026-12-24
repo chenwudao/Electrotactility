@@ -1,4 +1,6 @@
-# Electrotactility: Classification and Regression Reproduction
+# Electrotactility
+
+**Reproducing electrotactile perception-threshold classification and regression**
 
 This repository recomputes perception-threshold (PT) classification and regression
 results from the supplied feature tables: **128 finger records
@@ -14,9 +16,14 @@ clipping, with raw PT retained for every test score.** Fixed historical features
 model parameters and classification seeds are retained. The remaining evaluation
 limitations below mean that this is not a new independent validation.
 
+[Run](#run) · [Check a run](#check-a-run) · [Classification](#classification) · [Regression](#regression) · [Evaluation limits](#remaining-evaluation-limitations)
+
 ## Run
 
-Use **Python 3.11** in an activated virtual or conda environment:
+Start in the repository root with **Python 3.11** and an activated virtual or
+conda environment. Install the full [dependency list](requirements.txt) even
+for a single task. The [runner](reproduce.py) records all seven package versions
+before it starts either analysis.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -38,6 +45,26 @@ python reproduce.py --output-dir /path/to/results
 No original waveform/image archive or previously generated result workbook is
 needed. Paths to inputs are resolved relative to the code, not the shell's
 working directory. CPU execution is supported; no GPU is required.
+
+## Check a run
+
+For a full run, open `results/manifest_all.json` first. Its `tasks` object
+should contain `classification` and `regression`. Single-task runs write
+`manifest_classification.json` or `manifest_regression.json`. Use a fresh
+`--output-dir` for each comparison so earlier outputs stay separate.
+
+| Question | File under the output directory | What to check |
+| --- | --- | --- |
+| Which records were held out? | `classification/folds.json` | Outer splits, seeds and selected quotas |
+| What is strict classification accuracy? | `classification/metrics.csv` | Filter to `margin_us = 0` and read `accuracy_pooled` |
+| What numbers appear in the classification figures? | `classification/paper_fold_mean_plotted_values.csv` | Unweighted fold means for the manuscript plots |
+| How are regression errors aggregated? | `regression/metrics.csv` and `regression/fold_metrics.csv` | Check `n_folds = 5` and compare `r2_mean`, `mae_mean` and `mape_mean` with the fold rows |
+| Which data determined preprocessing? | `regression/metadata.json` | Inspect the scaler fitting rows and training-label clipping limits |
+
+To evaluate transfer to a new participant, read the cross-subject rows.
+Sample-wise splits can place different fingers from the same person on both
+sides of a split. See [classification](reproduction/classification.py) and
+[regression](reproduction/regression.py) for the two implementations.
 
 ## Files
 
