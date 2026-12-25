@@ -1,5 +1,22 @@
 # Electrotactility
 
+[**Array** 32 (2026), 101462](https://doi.org/10.1016/j.array.2026.101462) · [Paper data and code](https://github.com/Yaobo-tech/electrotactile-pt-prediction) · [中文复现笔记](https://chenwudao.github.io/blog/electrotactile-thresholds/) · [English notes](https://chenwudao.github.io/en/blog/electrotactile-thresholds/)
+
+### Multimodal physiological correlates and prediction of transcutaneous electrotactile perception thresholds
+
+Hongbo Yao, Chuhang Lin, **Junxi Chen**, Siyuan Li, Shaofeng Tan, Jane You, Qiwei Xiong, Haoqiang Hua, Lin Shu
+
+How well can we predict a new participant’s sensitivity to electrical pulses from body measurements, fingertip shape and skin impedance? I contributed to the prediction methods, software, validation and visualizations. This is my reproduction of the classification and regression analyses.
+
+**我参与的工作**　我参与设计并实现电触觉阈值预测算法，用 PLS-VIP 和相关性分析筛选特征，验证模型并整理结果图。跨受试者评测将同一人的四条手指记录放在同一折，检验模型能否预测从未见过的受试者。
+
+| Random forest · mean of five test folds | Strict accuracy | With a ±15 μs margin |
+| --- | ---: | ---: |
+| Sample-wise split | 74.25% | 84.37% |
+| Participant-wise split | 72.86% | 81.31% |
+
+The second score gives credit for observations near the 156 μs boundary. Both columns use the same predictions. For the paper’s figures, read `paper_fold_mean_plotted_values.csv`. The pooled scores in `metrics.csv` weight each finger equally and differ slightly.
+
 **Reproducing electrotactile perception-threshold classification and regression**
 
 This repository recomputes perception-threshold (PT) classification and regression
