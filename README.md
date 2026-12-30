@@ -1,6 +1,6 @@
 # Electrotactility
 
-[**Array** 32 (2026), 101462](https://doi.org/10.1016/j.array.2026.101462) · [Paper data and code](https://github.com/Yaobo-tech/electrotactile-pt-prediction) · [中文复现笔记](https://chenwudao.github.io/blog/electrotactile-thresholds/) · [English notes](https://chenwudao.github.io/en/blog/electrotactile-thresholds/)
+[**Array** 32 (2026), 101462](https://doi.org/10.1016/j.array.2026.101462) · [Paper data and code](https://github.com/Yaobo-tech/electrotactile-pt-prediction) · [Reproduction notes in Chinese](https://chenwudao.github.io/blog/electrotactile-thresholds/) · [English notes](https://chenwudao.github.io/en/blog/electrotactile-thresholds/)
 
 ### Multimodal physiological correlates and prediction of transcutaneous electrotactile perception thresholds
 
@@ -8,7 +8,7 @@ Hongbo Yao, Chuhang Lin, **Junxi Chen**, Siyuan Li, Shaofeng Tan, Jane You, Qiwe
 
 How well can we predict a new participant’s sensitivity to electrical pulses from body measurements, fingertip shape and skin impedance? I contributed to the prediction methods, software, validation and visualizations. This is my reproduction of the classification and regression analyses.
 
-**我参与的工作**　我参与设计并实现电触觉阈值预测算法，用 PLS-VIP 和相关性分析筛选特征，验证模型并整理结果图。跨受试者评测将同一人的四条手指记录放在同一折，检验模型能否预测从未见过的受试者。
+**Which split answers the question?** The participant-wise analysis keeps all four finger records from each person in the same fold. Use that row to estimate performance on a new person. A sample-wise split can place different fingers from the same participant in training and testing.
 
 | Random forest · mean of five test folds | Strict accuracy | With a ±15 μs margin |
 | --- | ---: | ---: |
@@ -17,7 +17,7 @@ How well can we predict a new participant’s sensitivity to electrical pulses f
 
 The second score gives credit for observations near the 156 μs boundary. Both columns use the same predictions. For the paper’s figures, read `paper_fold_mean_plotted_values.csv`. The pooled scores in `metrics.csv` weight each finger equally and differ slightly.
 
-**Reproducing electrotactile perception-threshold classification and regression**
+## Reproducing the classification and regression analyses
 
 This repository recomputes perception-threshold (PT) classification and regression
 results from the supplied feature tables: **128 finger records
@@ -92,17 +92,13 @@ reproduction/
   regression.py                     # Two regression settings and plots
 dataset/
   Y.xlsx                            # PT, participant IDs and metadata
-  X_人体成分_new.xlsx                # Body-composition/geometry storage block
-  X_电阻抗.xlsx                      # Impedance and waveform storage block
-  X_纹理特征.xlsx                    # Fingertip image storage block
   regression_features.xlsx          # Historical fixed regression feature table
 requirements.txt
 ```
 
-The regression feature table is an unchanged copy of the former
-`feature-enginnering/.../X_结合相关互相关_spe_0.9_rfr_50.xlsx` input. Its supplied
-row order matches `Y.xlsx`. These are pre-extracted tables; this release does not
-recompute their extraction from raw recordings.
+The three classification inputs are [body composition and geometry](dataset/X_%E4%BA%BA%E4%BD%93%E6%88%90%E5%88%86_new.xlsx), [impedance and waveforms](dataset/X_%E7%94%B5%E9%98%BB%E6%8A%97.xlsx) and [fingertip image features](dataset/X_%E7%BA%B9%E7%90%86%E7%89%B9%E5%BE%81.xlsx). Keep their filenames unchanged. The loaders look them up by name.
+
+[regression_features.xlsx](dataset/regression_features.xlsx) preserves the original fixed feature table from the earlier feature engineering workflow. Its row order matches [Y.xlsx](dataset/Y.xlsx). The reproduction starts with these extracted tables. It does not repeat feature extraction from raw recordings.
 
 ## Classification
 
